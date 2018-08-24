@@ -88,7 +88,7 @@ dbg PRT_REG @1
 halt
 ```
 
-As you can tell, the code is easier to read when it has comments, remember to comment your code, though don't overdo it for pieces of code that are self explanatory, for example.
+As you can tell, the code is easier to read when it has comments, remember to comment your code, though don't overdo it for pieces of code that are self explanatory.
 
 ## Flow control
 
