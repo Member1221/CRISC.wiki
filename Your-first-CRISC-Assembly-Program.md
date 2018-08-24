@@ -112,9 +112,14 @@ loop_label:
     ; jmp jumps to a specific address in memory and executes code from there.
     ; In the output, this will become jmp 0x02.
     jmp #loop_label
+
+; End program
+halt
 ```
 
 This program will loop forever, now I've written comments that explain jmp and labels. you can try running the code if you want to.
+
+***
 
 ### JMPing with conditions
 
@@ -129,4 +134,38 @@ jmpneq|Jumps to address A if B is not equal to value in status register
 jmpleq|Jumps to address A if B is larger than or equal to value in status register
 jmpseq|Jumps to address A if B is smaller than or equal to value in status register
 
-TODO: Do more
+The CRISC Status Register, is a register at address 255, this special register is used in those 4 instructions as the value you want to test against.
+
+Let's improve our infinite loop and turn it in to a [truth machine](https://esolangs.org/wiki/Truth-machine)
+
+```asm
+; Truth Machine
+
+; move value 1 to register 0
+; change this to 0 if you want to see the false state of the truth machine.
+mov 1 @0
+
+; The label we jump back to if condition is not met.
+loop_label:
+    ; Print value
+    dbg PRT_REG @0
+
+    ; move the value from register 0 to status register
+    mov @0 @255
+
+    ; jump back if value in status register is equal to 1
+    jmpeq #loop_label 1
+
+; End program
+halt    
+```
+
+This program will loop forever printing the value 1 if register @255 is 1.
+
+If register @255 is 0 on the other hand, it will print the value once then quit.
+
+***
+
+# Ending notes
+
+This was just a small glance at what CRISC ASM can do, you can read up on the other instructions in the README.md to see what they do.
