@@ -121,7 +121,7 @@ loop_label:
 halt
 ```
 
-This program will loop forever, now I've written comments that explain jmp and labels. you can try running the code if you want to.
+This program will loop forever, now I've written comments that explain jmp and labels.
 
 ***
 
