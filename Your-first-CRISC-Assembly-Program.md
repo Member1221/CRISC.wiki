@@ -24,7 +24,7 @@ For example, `mov` takes 2 arguments, the first being what value to move, the se
 
 `push` on the other hand, takes 1 argument. Which is the (source of) the value you want to push to the stack.
 
-finally `ret` and `halt` take no arguments,
+Finally `ret` and `halt` take no arguments.
 
 To put it simple, the anatomy of an instruction is `instruction (argument A) (argument B)`.
 
