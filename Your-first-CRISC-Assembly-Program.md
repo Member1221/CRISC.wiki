@@ -104,7 +104,7 @@ mov 1 @0
 ; This is a label, labels are used to simplify writing jmp instructions and subroutines.
 ; The assembler takes this label, figures out what instruction is after it.
 ; That gets used to translate the label in to the instruction offset, making programs more readable.
-; In the output, this label will become 0x02 at every place it's referenced.
+; In the output, this label will become 0x01 at every place it's referenced.
 loop_label:
     ; Add 1 to register 0
     add 1 @0
@@ -114,7 +114,7 @@ loop_label:
 
     ; Here's the second important bit, the jmp instruction.
     ; jmp jumps to a specific address in memory and executes code from there.
-    ; In the output, this will become jmp 0x02.
+    ; In the output, this will become jmp 0x01.
     jmp #loop_label
 
 ; End program
