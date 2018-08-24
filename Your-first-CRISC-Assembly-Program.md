@@ -155,7 +155,7 @@ Let's improve our infinite loop and turn it in to a [truth machine](https://esol
 ; change this to 0 if you want to see the false state of the truth machine.
 mov 1 @0
 
-; The label we jump back to if condition is not met.
+; The label we jump back to if condition is met.
 loop_label:
     ; Print value
     dbg PRT_REG @0
