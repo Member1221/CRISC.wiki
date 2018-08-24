@@ -1,16 +1,18 @@
 # Your first CRISC Assembly Program
 
+Assembly is a programming language, which is very close to pure raw machine code.
+
 CRISC Assembly is a very simplified assembly language. And should be easier to understand than X86 or ARM assembly.
 
 CRISC Assembly will be known as CRISC ASM below.
 
-## The basics of an CRISC CPU
+## The basics of an CRISC CPU (Central Processing Unit)
 
-CPUs are very simple peices of machinery, they take numbers and crunch them. 
-To do this the CPU has builtin tempoary storage called registers. CRISC CPUs has 256 of those, with 2 of them (254 and 255) being special registers.
+CPUs are very simple pieces of machinery, they take numbers and crunch them. 
+To do this the CPU has some built-in temporary storage spaces called registers. CRISC CPUs has 256 of those, with 2 of them (254 and 255) being special registers.
 
 To address a register in CRISC ASM, you write `@` followed by the ID of the register. 
-The CRISC assembler can parse both decimal and hexidecimal numbers.
+The CRISC assembler can parse both decimal and hexadecimal numbers.
 
 As an example, if you wanted to put the value `1` to register `10` you would write `mov 1 @10`
 
@@ -18,15 +20,15 @@ An CRISC CPU also reserves some memory space for the stack, the stack is strip o
 
 ## The anatomy of an CRISC instruction
 
-Instructions are the meat of an CRISC ASM program. Almost every instruction in CRISC ASM takes what's called arguments. Small peices of data the instruction works with.
+Instructions are the meat of an CRISC ASM program. Almost every instruction in CRISC ASM takes so called arguments. Arguments are small pieces of data the instruction deals with.
 
 For example, `mov` takes 2 arguments, the first being what value to move, the second being where to move it.
 
-`push` on the other hand, takes 1 argument. Which is the (source of) the value you want to push to the stack.
+`push` on the other hand takes 1 argument. Which is the (source of the) value you want to push to the stack.
 
 Finally `ret` and `halt` take no arguments.
 
-To put it simple, the anatomy of an instruction is `instruction (argument A) (argument B)`.
+To put it simply, the anatomy of an instruction is `instruction (argument A) (argument B)`.
 
 ## First program
 
@@ -53,17 +55,17 @@ So, let's go over what happens here.
 
 `add @0 @1` Here, we add the values from register 0 and register 1 together, then store the result in register 1.
 
-`dbg PRT_REG @1` This, is a special instruction, which prints the result to the screen.
+`dbg PRT_REG @1` This is a special instruction, which prints the value of a register to the screen.
 
 `halt` This instruction ends the program, remember to end your code with this so that the program can end correctly and not run code it wasn't meant to.
 
 ## Code commenting
 
-Code can very quickly get hard to read, hence why most assemblers and programming language has comments.
+Code can very quickly get hard to read, hence why most assemblers and programming languages has comments.
 
 Comments are simple peices of text the assembler discards when turning the .asm file in to .bin files, comments are not treated as code.
 
-In crisc, comments are denoted with `;`, everything after `;` is a comment until the next line.
+In CRISC ASM, comments are denoted with `;`, everything after `;` is a comment until the next line.
 
 Let's comment our old program
 
@@ -86,7 +88,7 @@ dbg PRT_REG @1
 halt
 ```
 
-As you can tell, the code is easier to read when it has comments, remember to comment your code, though don't overdo it for peices of code that are self explainatory, for example.
+As you can tell, the code is easier to read when it has comments, remember to comment your code, though don't overdo it for pieces of code that are self explanatory, for example.
 
 ## Flow control
 
@@ -129,14 +131,14 @@ Now, what if you wanted to jump _only_ if a condition was met.
 
 Let me introduce you to these instructions:
 
+The CRISC Status Register, is a register at address 255, this special register is used in those 4 instructions as the value you want to test against.
+
 **Instruction**|**Description**
 :-----:|:-----:
 jmpeq|Jumps to address A if B is equal to value in status register
 jmpneq|Jumps to address A if B is not equal to value in status register
 jmpleq|Jumps to address A if B is larger than or equal to value in status register
 jmpseq|Jumps to address A if B is smaller than or equal to value in status register
-
-The CRISC Status Register, is a register at address 255, this special register is used in those 4 instructions as the value you want to test against.
 
 Let's improve our infinite loop and turn it in to a [truth machine](https://esolangs.org/wiki/Truth-machine)
 
