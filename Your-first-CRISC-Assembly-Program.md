@@ -124,11 +124,14 @@ halt
 This program will loop forever, now I've written comments that explain jmp and labels. you can try running the code if you want to.
 
 ***
+
 ### Interlude: Special Registers
 
-The CRISC Status Register, is a register at address 255, this special register is used in those 4 instructions as the value you want to test against.
+The CRISC Status Register, is a register at address 255, this special register is used in conditional jmp instructions as the value you want to test against.
 
 The CRISC Program Counter, is a register at address 254, this special register can only be read from, it returns the position of the current running instruction.
+
+***
 
 ### JMPing with conditions
 
