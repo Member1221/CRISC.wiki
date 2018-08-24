@@ -21,7 +21,9 @@ An CRISC CPU also reserves some memory space for the stack, the stack is strip o
 Instructions are the meat of an CRISC ASM program. Almost every instruction in CRISC ASM takes what's called arguments. Small peices of data the instruction works with.
 
 For example, `mov` takes 2 arguments, the first being what value to move, the second being where to move it.
+
 `push` on the other hand, takes 1 argument. Which is the (source of) the value you want to push to the stack.
+
 finally `ret` and `halt` take no arguments,
 
 To put it simple, the anatomy of an instruction is `instruction (argument A) (argument B)`.
